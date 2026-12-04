@@ -340,12 +340,13 @@ yarn install
 yarn format   # Prettier
 yarn lint     # ESLint, including type-aware rules
 yarn test
+yarn test:render   # starts headless Chrome: frames, background, lip sync
 yarn typecheck
 yarn build    # dist/, including the engine bundled from mesh-avatar
 scripts/smoke.sh avatars/ani   # pack, install, render (as CI does)
 ```
 
-CI (`.github/workflows/ci.yml`) runs Prettier, ESLint, the typecheck and build, the tests on Ubuntu and macOS,
+CI (`.github/workflows/ci.yml`) runs Prettier, ESLint, the typecheck and build, the tests and the render test on Ubuntu and macOS,
 and the package smoke above.
 
 `yarn build` records the engine's package version in `dist/engine/source.json`.

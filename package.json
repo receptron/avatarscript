@@ -53,7 +53,8 @@
     "typecheck": "tsc --noEmit",
     "lint": "eslint . --cache --cache-strategy content",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "test:render": "vitest run --config vitest.render.config.ts"
   },
   "dependencies": {
     "kuromoji": "^0.1.2",

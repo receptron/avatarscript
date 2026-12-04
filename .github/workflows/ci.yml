@@ -104,6 +104,38 @@ jobs:
       - name: Test
         run: yarn test
 
+  # Browser render test (tests/render/, `yarn test:render`): the render page draws the avatar on its
+  # background, and holding an open mouth changes the face. ubuntu + macOS, the platforms the CLI is
+  # used on; package-smoke renders a whole video on ubuntu only.
+  render:
+    name: Render (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: yarn
+
+      # See package-smoke: keeps Chrome's sandbox on instead of passing --no-sandbox.
+      - name: Allow Chrome's sandbox
+        if: runner.os == 'Linux'
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+
+      # Keeps Puppeteer's Chrome download: this job starts a browser.
+      - run: yarn install --frozen-lockfile
+
+      - name: Render test
+        run: yarn test:render
+
   # The GUI Chat Protocol plugin (gui-plugin/): its own package, typechecked against the library's
   # source, tested (with a stand-in renderer: no browser), and built.
   gui-plugin:
