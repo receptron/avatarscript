@@ -1,6 +1,6 @@
 # ChangeLog
 
-## 0.7.1 (unreleased)
+## 0.7.1 (2026-12-05)
 
 - **puppeteer 26**: the renderer moves from puppeteer 25 to 26 (Chrome 158), the same major as
   mulmocast and mulmocast-vision, so a consumer installs one puppeteer and one Chrome. The
