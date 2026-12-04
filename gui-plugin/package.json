@@ -1,6 +1,6 @@
 {
   "name": "@gui-chat-plugin/avatarscript",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "GUI Chat Protocol plugin for AvatarScript: the manageAvatarScript tool (an avatar that sings a JingleScript song or says a script), with a view where the avatar performs live.",
   "keywords": [
     "gui-chat-protocol",
@@ -54,7 +54,7 @@
     "prepack": "yarn build"
   },
   "peerDependencies": {
-    "avatarscript": "^0.7.0",
+    "avatarscript": "^0.7.1",
     "gui-chat-protocol": "^2.3.0",
     "vue": "^3.5.43"
   },

@@ -1,6 +1,14 @@
 # ChangeLog
 
-## 0.7.0 (unreleased)
+## 0.7.1 (unreleased)
+
+- **puppeteer 26**: the renderer moves from puppeteer 25 to 26 (Chrome 158), the same major as
+  mulmocast and mulmocast-vision, so a consumer installs one puppeteer and one Chrome. The
+  puppeteer APIs avatarscript calls are unchanged by 26.
+- Dev tooling: eslint 10.16, typescript-eslint 8.74 and eslint-plugin-sonarjs 4.2.3, which clears
+  `yarn audit`.
+
+## 0.7.0 (2026-11-20)
 
 - **The avatar performs live**: a carrier whose view can call back (`live`; the plugin's
   `liveAvatar`) gets a performance instead of a video: the score, the audio and the voice
