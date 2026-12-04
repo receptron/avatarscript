@@ -8,7 +8,7 @@ Working notes for AI coding agents in this repo. What the project is and how to 
 - **Package manager: yarn** (yarn.lock; no package-lock.json). Add dependencies with `yarn add` /
   `yarn add --dev`; don't hand-edit the dependency lists in package.json.
 - Run after changes: `yarn format`, `yarn lint`, `yarn typecheck`, `yarn test`, and — when packaging, the engine bundle or
-  rendering is affected — `scripts/smoke.sh avatars/ani`, the same
+  rendering is affected — `yarn test:render` (headless Chrome; kept out of `yarn test`) and `scripts/smoke.sh avatars/ani`, the same
   pack-install-render check CI runs (`.github/workflows/ci.yml`).
 - **Type-checking covers the whole repo only if the tsconfig says so.** `tsconfig.json` includes
   `src`, `tests`, `scripts` and `examples`. A new top-level folder of `.ts` files must be added there, or
