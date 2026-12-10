@@ -6,7 +6,7 @@ import { frameLevels } from "./audio.ts";
 import type { Avatar } from "./avatar.ts";
 import { loadEngine } from "./engine.ts";
 import { outputCodecs, startEncoder } from "./render-encoder.ts";
-import { openAvatarPage, renderBatch, type FramePlan } from "./render-page.ts";
+import { BROWSER_LAUNCH, openAvatarPage, renderBatch, type FramePlan } from "./render-page.ts";
 import { installSubtitles, pageSubtitles } from "./render-subtitles.ts";
 import type { Score } from "./score.ts";
 import { captionAt, resolveSubtitles, type SubtitleStyleInput } from "./subtitles.ts";
@@ -67,7 +67,7 @@ export async function render(options: RenderOptions): Promise<void> {
   const engine = await loadEngine(options.engineRoot);
   outputCodecs(out, false, options.audio !== false); // an unusable extension fails before the browser starts
 
-  const browser = await puppeteer.launch({ headless: true });
+  const browser = await puppeteer.launch(BROWSER_LAUNCH);
   let encoder: ReturnType<typeof startEncoder> | undefined;
   try {
     const { page, motions, errors, opaque } = await openAvatarPage(browser, { avatar, engine, width, height, view, seed, padTop: options.padTop });

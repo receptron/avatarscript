@@ -2,13 +2,22 @@
 // composited from the background, the avatar at its place and size, and the caption.
 import { readFile } from "node:fs/promises";
 import { extname } from "node:path";
-import type { Browser, Page } from "puppeteer";
+import type { Browser, LaunchOptions, Page } from "puppeteer";
 import type { Avatar } from "./avatar.ts";
 import type { Action, MeshAvatarApi, Moment } from "./perform.ts";
 import { avatarRect, type Rect } from "./stage.ts";
 import { isImageBackground, type View } from "./view.ts";
 
 export { avatarAspect, avatarRect } from "./stage.ts";
+
+/**
+ * How the render browser is started. The mesh engine draws with WebGL2, and a machine without a
+ * GPU (a CI runner, a container) only has Chrome's software renderer, which Chrome 159 no longer
+ * falls back to by itself: it has to be asked for. The flag is "unsafe" for pages from the web; the
+ * render page gets the engine, the avatar and the background inline and every other request is
+ * aborted (openAvatarPage).
+ */
+export const BROWSER_LAUNCH: LaunchOptions = { headless: true, args: ["--enable-unsafe-swiftshader"] };
 
 /** One video frame's input to the engine. */
 export interface FramePlan extends Moment {

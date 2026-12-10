@@ -3,7 +3,7 @@ import puppeteer, { type Browser } from "puppeteer";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { loadAvatar, type Avatar } from "../../src/avatar.ts";
 import { loadEngine } from "../../src/engine.ts";
-import { avatarRect, openAvatarPage, renderBatch, type FramePlan } from "../../src/render-page.ts";
+import { avatarRect, BROWSER_LAUNCH, openAvatarPage, renderBatch, type FramePlan } from "../../src/render-page.ts";
 import type { MeshMouth } from "../../src/visemes.ts";
 import { resolveView } from "../../src/view.ts";
 
@@ -79,7 +79,7 @@ const rectOffsets = (img: Decoded): number[] => {
 
 beforeAll(async () => {
   [avatar, engine] = await Promise.all([loadAvatar(ANI), loadEngine()]);
-  browser = await puppeteer.launch({ headless: true });
+  browser = await puppeteer.launch(BROWSER_LAUNCH);
 });
 
 afterAll(async () => {
