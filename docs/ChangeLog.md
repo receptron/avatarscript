@@ -1,5 +1,15 @@
 # ChangeLog
 
+## 0.7.2 (2026-12-24)
+
+- **Renders on a machine without a GPU again**: Chrome 159 no longer falls back to its software
+  renderer by itself, so a render failed with "WebGL2 is not available". The renderer now asks
+  for it when it starts the browser.
+- **mesh-avatar 0.9.0**: the bundled mesh engine moves to 0.9.0.
+- The `ani` avatar in this repository has drawn expressions for sad, angry and surprised (the
+  avatars are not part of the npm package).
+- The plugin needs avatarscript 0.7.2.
+
 ## 0.7.1 (2026-12-05)
 
 - **puppeteer 26**: the renderer moves from puppeteer 25 to 26 (Chrome 158), the same major as
