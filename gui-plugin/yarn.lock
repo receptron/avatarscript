@@ -454,10 +454,10 @@ get-east-asian-width@^1.0.0, get-east-asian-width@^1.5.0:
   resolved "https://registry.yarnpkg.com/get-east-asian-width/-/get-east-asian-width-1.7.0.tgz#7ee99f0bd5ab7c622002deeabba232923726d1d4"
   integrity sha512-XjH1AECxf0giL2V1aU8vKyRR2ppRUb5c0EvT7zuJTokQ74bNo52zOtghqdWIqrhUD79fo3x0WfKZdOqxF6LG1Q==
 
-gui-chat-protocol@^2.3.1:
-  version "2.3.1"
-  resolved "https://registry.yarnpkg.com/gui-chat-protocol/-/gui-chat-protocol-2.3.1.tgz#dd587382990869f872b0179851f069db8f3877da"
-  integrity sha512-EPM/7J0cbkVaEmTvG2v15YTq5/pDLLCNviMSCNDTH9W03Xs1iW9xgUUWsyXPUpaOuUUmtabqCKhMi5ahCaA86w==
+gui-chat-protocol@^2.4.0:
+  version "2.4.0"
+  resolved "https://registry.yarnpkg.com/gui-chat-protocol/-/gui-chat-protocol-2.4.0.tgz#9ddf46fa768176d7cce6e2a201f8d5801e23f968"
+  integrity sha512-rIXZ2KJbWbpYB9DKtR/L5CpW63KOlHAPQs0uUaI9zu4NbksxqLIlbGq0izz4VQwF/d4xQUC+i3B9bJvGl23H8w==
 
 kuromoji@^0.1.2:
   version "0.1.2"
